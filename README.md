@@ -2,7 +2,13 @@
 
 Package to present long operations (addition, substraction multiplication, square root) and detailed calculations (automatic with etapes-calcul or manually with detail). Inspired by the LaTeX package `xlop`. Presenting addition and subtraction of durations is also possible. 
 
-The new versions brings operations in other bases (2 to 36 and convertions), multiplications [Per Gelosia (as `grid-multiplication`), Ethyopean/Russian style multiplication (as `binary-multiplication`), Japanese style multiplications (as `lines-multiplication`) and `area-multiplication` to explain], italian-style (for +,-,x) and the possibility to show digits being pulled-down in divisions (thanks to Y. D. X. in https://forum.typst.app/t/how-to-draw-a-vertical-line-across-grid-cells/6384/2). Two functions help-en and help-fr may be used to get help about a function or a parameter (ex: `#help-fr("division")` or `#help-en("detail(add-rounded)"))`. The manuals and the help functions are made with help from tidy.
+The new versions brings operations in other bases (2 to 36 and convertions), italian-style (for +,-,x) and the possibility to show digits being pulled-down in divisions (thanks to Y. D. X. in https://forum.typst.app/t/how-to-draw-a-vertical-line-across-grid-cells/6384/2). Two functions help-en and help-fr may be used to get help about a function or a parameter (ex: `#help-fr("division")` or `#help-en("detail(add-rounded)"))`. The manuals and the help functions are made with help from tidy.
+
+Since 0.2.1, functions for the other multiplications have been added :
+- Per Gelosia (as `grid-multiplication`),
+- Ethyopean/Russian style multiplication (as `binary-multiplication`),
+- Japanese style multiplications (as `lines-multiplication`) and
+- `area-multiplication` to explain, 
 
 [![MIT License](https://img.shields.io/badge/license-MIT-blue)](LICENSE.txt)
 [![User Manual](https://img.shields.io/badge/manuel-fr.pdf-teal)][french manual]
