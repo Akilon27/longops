@@ -43,13 +43,14 @@ I occasionally used AI tools (mainly Gemini for the *Order of Operations* module
 
 #import "Ops-en.typ"
 #import "/Operations.typ"
+#import "/multis.typ"
 
 #show heading.where(level:2): it => {pagebreak(); it}
 == Functions for handwritten arithmetic layouts ...
 #let docs = tidy.parse-module(
-  read("Ops-en.typ") + read("/Operations.typ"),
-  scope: (Operations: Operations), 
-  preamble: "#import Operations: *\n",
+  read("Ops-en.typ") + read("/Operations.typ") + read("/multis.typ"),
+  scope: (Operations: Operations, multis: multis), 
+  preamble: "#import Operations: *\n #import multis: *\n",
 )
 
 #show: tidy.render-examples.with(
@@ -82,7 +83,7 @@ layout: (code, preview) => grid(code, preview)
 //   style: dictionary(tidy.styles.default) + (show-example: show-example),
 // )
 
-#tidy.show-module(docs, style: dictionary(tidy.styles.default) + (show-example: show-example),omit-private-definitions: true,)
+#tidy.show-module(docs, style: dictionary(tidy.styles.default) + (show-example: show-example),omit-private-definitions: true, sort-functions: false)
 
 #import "/durées.typ" 
 #import "durees-en.typ" 

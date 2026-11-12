@@ -13,7 +13,7 @@ The new version brings operations in other bases (and convertions) and the possi
 Install longops by cloning it or importing like this:
 
 ```typ
-#import "@preview/longops:0.2.0": addition
+#import "@preview/longops:0.2.2": addition
 
 // Cas simple
 #addition(15.97, 24.585)
@@ -23,6 +23,8 @@ Install longops by cloning it or importing like this:
 #addition(245, 1267,hide-result:true, )
 // list et solution:true
 #addition(6834,5967,list:(2,9,11,16),solution:true)
+// Présentation à l'italienne
+#addition(6834,5967,italian-style: true)
 ```
 
 <div align="center">
@@ -30,7 +32,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": soustraction
+#import "@preview/longops:0.2.2": soustraction
 
 // Soustraction standard à 2 décimaux
 #soustraction(15.67, 8.29)
@@ -39,6 +41,8 @@ Install longops by cloning it or importing like this:
 // Mode correction d'un exercice à trous (avec solution: false puis true)
 #soustraction(524, 187, list: (3, 6, 9), show-borrow:true,type-mask:"",)
 #soustraction(524, 187, list: (3, 6, 9), solution: true,show-borrow:true,type-mask:"",solution-color:eastern)
+// Présentation à l'italienne
+#soustraction(142.5, 38.75, 12.1,italian-style: true)
 ```
 
 <div align="center">
@@ -46,7 +50,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": multiplication
+#import "@preview/longops:0.2.2": multiplication
 
 // Multiplication classique à 2 chiffres au multiplicateur
 #multiplication(123, 45)
@@ -56,6 +60,8 @@ Install longops by cloning it or importing like this:
 #multiplication(12.3, 45, type-mask: "line", hide-result: true)
 // Mode correction de l'exercice ci-dessus
 #multiplication(12.3, 45, type-mask: "line", hide-result: true, solution: true)
+// Présentation à l'italienne et pas de ligne intermédiaire pour un facteur nul
+#multiplication(123, 405,italian-style: true,)
 ```
 
 <div align="center">
@@ -63,7 +69,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": division
+#import "@preview/longops:0.2.2": division
 
 // Un chiffre en plus que dans a et avec des flèches pour montrer les chiffres qui descendent
 #division(62821.64,11,extradigits:1,arrows: true,)
@@ -80,7 +86,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": racine
+#import "@preview/longops:0.2.2": racine
 
 #racine(24368,groups: true)
 #racine(24368,fr:false,extradigits: 1)
@@ -91,7 +97,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": egalite-euclidienne, egalite-decimale, add-en-ligne, sous-en-ligne
+#import "@preview/longops:0.2.2": egalite-euclidienne, egalite-decimale, add-en-ligne, sous-en-ligne
 
 $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)$\
 #egalite-euclidienne(37,9) et #egalite-decimale(37,8)
@@ -102,7 +108,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": *
+#import "@preview/longops:0.2.2": *
 
 // Addition en binaire
 #addition(base: 2, "111,1", "110",show-base: true)
@@ -121,7 +127,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": etapes-calcul
+#import "@preview/longops:0.2.2": etapes-calcul
 
 // Exemple 1
 #etapes-calcul("6 + 5*(23+8/2)",vertical: true,name:"A",highlight: none)
@@ -139,7 +145,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": detail
+#import "@preview/longops:0.2.2": detail
 
 #detail("A=15/21=(5*r3)/(7*r3)=5/7", add-rounded: true, vertical: true, c: "circle")
 #detail(
@@ -157,7 +163,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": addition-durees
+#import "@preview/longops:0.2.2": addition-durees
 
 #test(
   [Avec convertion\ automatique],
@@ -182,7 +188,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.0": soustraction-durees
+#import "@preview/longops:0.2.2": soustraction-durees
 
 #test(
   [Avec convertion auto\ et sans unités],
@@ -202,6 +208,21 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
   <img alt="exemples de soustractions de durées" src="Exemples/soustraction-durees.svg" style="max-width: 100%; padding: 10px 10px; box-shadow: 1pt 1pt 10pt 0pt #AAAAAA; border-radius: 4pt; box-sizing: border-box; background: white">
 </div>
 
+```typ
+#import "@preview/longops:0.2.2": grid-multiplication, binary-multiplication, lines-multiplication, area-multiplication
+
+#grid(columns: 2, column-gutter: 1em, align: center+horizon, row-gutter: .5em,
+grid-multiplication(1.0548,37, ),
+lines-multiplication(7.82, 67.9, improved: true, points: true, print: true, digits-spread-factor: .5, lines-spread-factor: .7, counts-y-spread-factor: .7,),
+binary-multiplication(13,27,numbers: true,rule: false,sums: true),
+area-multiplication("1.5", "3.42")
+)
+```
+
+<div align="center">
+  <img alt="exemples des autres multiplications" src="Exemples/AutresMultis.svg" style="max-width: 100%; padding: 10px 10px; box-shadow: 1pt 1pt 10pt 0pt #AAAAAA; border-radius: 4pt; box-sizing: border-box; background: white">
+</div>
+
 More on these functions in the [french manual](Exemples/manuel-longops.pdf) or the [english manual](Exemples/longops-manual.pdf).
 
 ## Contributing
@@ -210,13 +231,26 @@ Any contributions are welcome! Just fork the repository and make a pull request.
 Thanks to ObaulG for the idea and most of the work on the durations functions.
 
 ## Changelog
-*0.2.0* 
+
+**0.2.2**
+- italian-style (boolean: false by default) to get the operator on the right-hand side of the numbers, rather than on the left in addition, soustraction and multiplication.
+- zero-lines (boolean: false by default) to show the lines corresponding to a partial product of 0 in multiplications.
+
+**0.2.1**
+- 4 new functions to show ways to do multiplications :
+  - grid-multiplication for "Per Gelosia" ie lattice multiplication,
+  - binary-multiplication for "Ethypian" / "Russian" / "Egyptian" multiplication,
+  - lines-multiplication for "Japanese" multiplication (with an improved version),
+  - area-multiplication to explain why the decimal separator end where it does.
+- All operations now accept a function for masking (for more possibilities)
+
+**0.2.0**
 - the four basic operations now work in bases from 2 to 36
 - added option 'arrows' to division to show when digits are pulled down (thanks to Y.D.X. in https://forum.typst.app/t/how-to-draw-a-vertical-line-across-grid-cells/6384) and 'arrows-coef' to adjust the length or the arrows
 - renamed parameters to have them all in english (there was a weird mix of french and english ones) *breaking change*
 - added help-en and help-fr to get help in english or french (provided by tidy, like the manuals)
 
-*0.1.1* 
+**0.1.1** 
 - Added addition-durees and soustractions-durees to work with durations
 - correction of an inconsistency in functions names
 - A few fixes/improvements

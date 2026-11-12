@@ -343,7 +343,7 @@
   border-color: blue.mix(gray),
   // Couleur des chiffres cachés si solution = true -> color
   solution-color: red,
-  // Comment les chiffres sont cachés : "rect" ou autre -> str
+  // type de masque des chiffres cachés : "rect" pour un rectangle arrondi, "" pour ..., une fonction ou autre  -> str | content | function
   type-mask: "rect",
   // Liste des chiffres à cacher -> array
   list: (),
@@ -355,6 +355,8 @@
   space: 1fr,
   // Taille des chiffres -> length
   text-size: 1em,
+  // Présentation à l'italienne avec les signes à droite -> boolean
+  italian-style:false,
   // Nombres (acceptent nombres ou chaînes de caractères ex: "1A.F") -> array | arguments
   ..args
 ) = {
@@ -381,6 +383,10 @@
 
   let mask(x) = if type-mask == "rect" {
     rect(width: .8em, height: .9em, radius: .35em, stroke: border-color + .75pt, text(if solution == false { white } else { solution-color }, x))
+  } else if type(type-mask) == function {
+    type-mask(x)
+  } else if type(type-mask) == content {
+    type-mask
   } else {
     box(inset: 2pt, underline(stroke: (paint: black, dash: "dotted", thickness: .75pt), extent: .45pt, offset: 1.65pt, text(if solution == false { white } else { solution-color }, x)))
   }
@@ -452,7 +458,7 @@
   // Ligne des retenues
   let has-carry-row = show-carry and ((not hide-result and list == ()) or solution)
   if has-carry-row {
-    let retenue-row = ([],)
+    let retenue-row = if italian-style {()} else {([],)}
     for i in range(decalage) {
       retenue-row.push([])
     }
@@ -467,12 +473,13 @@
         retenue-row.push([])
       }
     }
+    if italian-style {retenue-row.push([])}
     lignes.push(retenue-row)
   }
 
   // Construction des lignes de nombres
   let creer-ligne-nombre = (sign, idx) => {
-    let ligne = (sign,)
+    let ligne = if italian-style {()} else {(sign,)}
     let entiere = list-entieres.at(idx)
     let decimale = list-decimales.at(idx)
     let orig-parties = list-str.at(idx).split(".")
@@ -503,16 +510,17 @@
         }
       }
     }
+    if italian-style {ligne.push(sign)}
     return ligne
   }
 
   for idx in range(nombres.len()) {
-    let sign = if idx > 0 { text(.8em)[$ + $] } else { [] }
+    let sign = if italian-style {if idx < nombres.len()-1 { text(.8em)[$ + $] } else { [$=$] }} else if idx > 0 { text(.8em)[$ + $] } else { [] }
     lignes.push(creer-ligne-nombre(sign, idx))
   }
 
   // Ligne du résultat
-  let ligne-resultat = (if sign == true [=] else if sign != false {sign} else [],)
+  let ligne-resultat = if italian-style {()} else {(if sign == true [=] else if sign != false {sign} else [],)}
   for digit in entiere-resultat.clusters() {
     ligne-resultat.push(digit)
   }
@@ -534,7 +542,7 @@
 
   // Cache le résultat si demandé
   if hide-result {
-    for i in range(1, lignes.at(ymax).len()) {
+    for i in range(if italian-style {0} else {1}, lignes.at(ymax).len()) {
       lignes.at(ymax).at(i) = mask(lignes.at(ymax).at(i))
     }
   }
@@ -671,7 +679,7 @@
   border-color: blue.mix(gray),
   // Couleur des chiffres cachés si solution = true -> color
   solution-color: red,
-  // Comment les chiffres sont cachés : soient "rect" pour un rectangle arrondi soit ... -> str
+  // type de masque des chiffres cachés : "rect" pour un rectangle arrondi, "" pour ..., une fonction ou autre  -> str | content | function
   type-mask: "rect",
   // list des chiffres à cacher dans une addition à trous -> array
   list: (),
@@ -683,6 +691,8 @@
   text-size: 1em,
   // Espacement si plusieurs sur la même ligne -> length
   space: 1fr,
+  // Présentation à l'italienne avec les signes à droite -> boolean
+  italian-style:false,
   // Nombres -> array | arguments
   ..args
 ) = {
@@ -708,6 +718,10 @@
 
   let mask(x) = if type-mask == "rect" {
     rect(width: .8em, height: .9em, radius: .35em, stroke: border-color + .75pt, text(if solution == false { white } else { solution-color }, x))
+  } else if type(type-mask) == function {
+    type-mask(x)
+  } else if type(type-mask) == content {
+    type-mask
   } else {
     box(inset: 2pt, underline(stroke: (paint: black, dash: "dotted", thickness: .75pt), extent: .45pt, offset: 1.65pt, text(if solution == false { white } else { solution-color }, x)))
   }
@@ -823,7 +837,7 @@
   // 1. Ligne supérieure des retenues (Méthode française)
   let has-top-borrow = fr and show-carry-cond
   if has-top-borrow {
-    let top-row = ([],)
+    let top-row = if italian-style {()} else {([],)}
     for i in range(nb-cols-chiffres) {
       if i == pos-virgule and max-decimales > 0 {
         top-row.push(table.cell(inset: (x: -3pt))[])
@@ -945,7 +959,7 @@
   // 4. Ligne inférieure des retenues (Méthode française)
   let has-bottom-carry = fr and show-carry-cond
   if has-bottom-carry {
-    let bot-row = ([],)
+    let bot-row = if italian-style {($=$,)} else {([],)}
     for i in range(nb-cols-chiffres) {
       if i == pos-virgule and max-decimales > 0 {
         bot-row.push(table.cell(inset: (x: -3pt))[])
@@ -957,7 +971,7 @@
         bot-row.push([])
       }
     }
-    if not ((not hide-result and list == ()) or solution) {bot-row = ([],) * bot-row.len()}
+    if not ((not hide-result and list == ()) or solution) {if italian-style {bot-row = ($=$,) + ([],) * (bot-row.len()-1)} else {bot-row = ([],) * bot-row.len()}}
     lignes.push(bot-row)
   }
 
@@ -1151,12 +1165,16 @@
   list: (),
   // Afficher ou non la solution dans les masques -> boolean
   solution: false,
-  // Type de masque ("rect" ou "line") -> str
+  // type de masque des chiffres cachés : "rect" pour un rectangle arrondi, "" pour ..., une fonction ou autre  -> str | content | function
   type-mask: "rect",
   // Couleur de la bordure des cadres de masque -> color
   border-color: blue.mix(gray),
   // Couleur du texte de la solution -> color
   solution-color: red,
+  // Présentation à l'italienne avec les signes à droite -> boolean
+  italian-style:false,
+  // Montrer les lignes correspondant à un produit par 0 -> boolean
+  zero-lines:false,
   // Espacement si plusieurs sur la même ligne -> length
   space: 1fr,
 ) = {
@@ -1210,6 +1228,10 @@
   // Fonction de masquage des cases
   let mask(x) = if type-mask == "rect" {
     rect(width: .8em, height: .9em, radius: .35em, stroke: border-color + .75pt, text(if solution == false { white } else { solution-color }, x))
+  } else if type(type-mask) == function {
+    type-mask(x)
+  } else if type(type-mask) == content {
+    type-mask
   } else {
     box(inset: 2pt, underline(stroke: (paint: black, dash: "dotted", thickness: .75pt), extent: .45pt, offset: 1.65pt, text(if solution == false { white } else { solution-color }, x)))
   }
@@ -1335,7 +1357,7 @@
   if show-mult and not hide-carries-cond {
     for carries-k in mult-carries-list {
       if carries-k.any(v => v > 0) {
-        let carry-row = (none,) * calc.max(0, col - affichea.len())
+        let carry-row = (none,) * calc.max(0, col - affichea.len() + if italian-style {-1})
         for i in range(affichea.len()) {
           let j = affichea.len() - 1 - i
           let val = carries-k.at(j)
@@ -1345,14 +1367,15 @@
             carry-row.push([])
           }
         }
+        if italian-style {carry-row.push([])}
         top-carry-rows.push(carry-row)
       }
     }
   }
 
   // Construction des deux premières lignes
-  let row-a = (none,) * calc.max(0, col - affichea.len()) + affichea
-  let row-b = (text(.7em)[$ times $],) + (none,) * calc.max(0, col - afficheb.len() - 1) + afficheb
+  let row-a = (none,) * calc.max(0, col - affichea.len() + if italian-style {-1}) + affichea
+  let row-b = (text(.7em)[$ times $],) + (none,) * calc.max(0, col - afficheb.len() - 1 ) + afficheb + if italian-style {(s2,)}
 
   // Lignes intermédiaires (produits partiels)
   let partial-rows = ()
@@ -1360,9 +1383,9 @@
     for (x, y) in c.enumerate() {
       let line = ()
       if x == 0 {
-        line = (none,) * calc.max(0, col - y.len()) + y.clusters() + (pad,) * x
-      } else {
-        line = (s1,) + (none,) * calc.max(0, col - x - y.len() - 1) + y.clusters() + (pad,) * x
+        line = (none,) * calc.max(0, col - y.len() + if italian-style {-1}) + y.clusters() + (pad,) * x
+      } else if y != "0" or zero-lines {
+        line = (s1,) + (none,) * calc.max(0, col - x - y.len() - 1) + y.clusters() + (pad,) * x + if italian-style and x == c.len() - 1 {(s2,)}
       }
       partial-rows.push(line)
     }
@@ -1372,7 +1395,7 @@
   let add-carry-row = ()
   let has-add-carries = show-add and not hide-carries-cond and c.len() > 1 and add-carries.any(v => v > 0)
   if has-add-carries {
-    add-carry-row = (none,) * calc.max(0, col - afficher.len())
+    add-carry-row = (none,) * calc.max(0, col - afficher.len() + if italian-style {-1})
     for i in range(afficher.len()) {
       let m = afficher.len() - 1 - i
       let val = add-carries.at(m)
@@ -1386,7 +1409,7 @@
 
   // Ligne de résultat final (alignée à droite)
   let row-res = if c.len() > 1 {
-    (s2,) + (none,) * calc.max(0, col - afficher.len() - 1) + afficher
+    if italian-style {if show-add {([],)} else {()}} else {(s2,)} + (none,) * calc.max(0, col - afficher.len() - 1) + afficher
   } else {
     (none,) * calc.max(0, col - afficher.len()) + afficher
   }
@@ -1397,7 +1420,7 @@
       partial-rows = partial-rows.map(line => line.map(cell => {
         if cell == none or cell == [] or cell == pad {
           none
-        } else if cell == s1 {
+        } else if cell in (s1,s2) {
           cell
         } else {
           mask(cell)
@@ -1414,6 +1437,8 @@
       }
     })
   }
+
+  if hide-result or list != () {if italian-style and not solution {row-res = row-res.slice(1)}}
 
   // Assemblage de la grille
   let grid-cells = ()
@@ -1557,7 +1582,7 @@
   list: (),
   // Afficher ou non la solution dans les masques -> boolean
   solution: false,
-  // Type de masque ("rect" ou "line") -> str
+  // type de masque des chiffres cachés : "rect" pour un rectangle arrondi, "" pour ..., une fonction ou autre  -> str | content | function
   type-mask: "rect",
   // Couleur de la bordure des cadres de masque -> color
   border-color: blue.mix(gray),
@@ -1605,6 +1630,10 @@
 
   let mask(x) = if type-mask == "rect" {
     rect(width: .8em, height: .9em, radius: .35em, stroke: border-color + .75pt, text(if solution == false { white } else { solution-color }, x))
+  } else if type(type-mask) == function {
+    type-mask(x)
+  } else if type(type-mask) == content {
+    type-mask
   } else {
     box(inset: 2pt, underline(stroke: (paint: black, dash: "dotted", thickness: .75pt), extent: .45pt, offset: 1.65pt, text(if solution == false { white } else { solution-color }, x)))
   }
@@ -2023,7 +2052,7 @@
   list: (),
   // Afficher ou non la solution dans les masques -> boolean
   solution: false,
-  // Type de masque ("rect" ou "line") -> str
+  // type de masque des chiffres cachés : "rect" pour un rectangle arrondi, "" pour ..., une fonction ou autre  -> str | content | function
   type: "rect",
   // Couleur de la bordure des cadres de masque -> color
   border-color: blue.mix(gray),
@@ -2035,8 +2064,13 @@
 ) = {
   let decimal-separator = if fr {","} else {"."}
   let type-mask = type
+
   let mask(x) = if type-mask == "rect" {
     rect(width: .8em, height: .9em, radius: .35em, stroke: border-color + .75pt, text(if solution == false { white } else { solution-color }, x))
+  } else if type(type-mask) == function {
+    type-mask(x)
+  } else if type(type-mask) == content {
+    type-mask
   } else {
     box(inset: 2pt, underline(stroke: (paint: black, dash: "dotted", thickness: .75pt), extent: .45pt, offset: 1.65pt, text(if solution == false { white } else { solution-color }, x)))
   }

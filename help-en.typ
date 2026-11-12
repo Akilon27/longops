@@ -79,6 +79,8 @@
   space:1fr,
   /// size of the text : 1em -> length | relative length
   text-size:1em,
+  /// Italian style operation with the operand on the right -> boolean
+  italian-style:false,
   /// Numbers to add -> array | arguments
   ..args
 ) = {}
@@ -119,6 +121,8 @@
   text-size:1em,
   /// Spacing when several calculations are on the same line  -> length | relative length | fraction
   space:1fr,
+  /// Italian style operation with the operand on the right -> boolean
+  italian-style:false,
   /// Numbers -> array | arguments
   ..args
 ) = {}
@@ -157,6 +161,10 @@
   border-color: blue.mix(gray),
   /// Color of the solution text -> color
   solution-color: red,
+  /// Italian style operation with the operand on the right -> boolean
+  italian-style:false,
+  /// To show the line(s) of product by a factor of 0 -> boolean
+  zero-lines:false,
   /// Spacing when several calculations are on the same line  -> length | relative length | fraction
   space: 1fr,
 ) = {}
@@ -467,4 +475,182 @@
   verticals: false,
   /// List of durations -> array | arguments
   ..args
+) = {}
+
+/// Displays lattice multiplication (a grid with diagonals).
+/// This function generates a grid in which each cell is divided by a diagonal
+/// (tens in the upper-left triangle, units in the lower-right triangle).
+/// The sums are calculated along the diagonals. -> content
+#let grid-multiplication(
+  /// First factor (displayed at the top) -> int | float | decimal | str
+  a, 
+  /// Second factor (displayed on the right) -> int | float | decimal | str
+  b,
+  /// Size of the grid cells -> length
+  cell-size: 1.1cm,
+  /// Grid color -> color
+  grid-color: rgb("1f2937"),
+  /// Color of the lines indicating the decimal point position -> color
+  comma-lines-color: rgb("ef4444"),
+  /// Diagonal color -> color
+  diag-color: rgb("ef4444"),
+  /// Result color -> color
+  result-color: rgb("059669"),
+  /// Color of the decimal part of the result -> none | color
+  decimal-part-color: none,
+  /// Factor color -> color
+  numbers-color: black,
+  /// Partial products color -> color
+  prod-color: luma(80),
+  /// Tens color -> none | color
+  tens-color: none,
+  /// Units color -> none | color
+  units-color: none,
+  /// Color used to display the solution -> color
+  solution-color: rgb("2563eb"),
+  /// Number base (default: 10) -> int
+  base: 10,
+  /// Show the number base -> bool
+  show-base:false,
+  /// Masking options: false (show everything), true or "result" (hide the result),
+  /// "grid", "grid-only" or "all" (empty grid with factors only),
+  /// "calculations" (hide calculations but show the result) -> bool | str
+  hide-result: false,
+  /// Style used for hidden values ("blank", "box", "question", "dots", content or function) -> str | content | function
+  type-mask: "blank",
+  /// List of target elements or specific coordinates (column, row) to hide -> array | none
+  list: none,
+  /// Enable correction mode: display hidden values in solution-color -> bool
+  solution: false,
+  /// Use a comma as the decimal separator -> bool
+  fr: true
+) = {}
+
+/// Displays Ethiopian multiplication in table form.
+/// This method relies on the binary decomposition of the first factor:
+/// successive divisions by 2 (left column) and multiplications by 2 (right column).
+/// Rows in which the left-hand number is even (a 0 in binary notation) are crossed out,
+/// and the remaining numbers in the right column are added together. -> content
+#let binary-multiplication(
+  /// First factor -> int | float | decimal | str
+  a, 
+  /// Second factor -> int | float | decimal | str
+  b,
+  /// Explain the decomposition into partial products -> bool
+  numbers:false,
+  /// Display ÷ 2 and × 2 to explain the calculations -> bool
+  rule:true,
+  /// Display a final row containing the sums -> bool
+  sums:false,
+  /// Summation symbol or label -> content
+  sum-symbol:$sum$,
+  /// Cross out rows containing even numbers -> bool
+  biffer-pairs: true,
+  /// Display an equality below the table -> bool
+  show-equality: true,
+  /// Background color for rows containing even numbers -> color
+  fill-even: rgb("ffebee"),
+  /// Background color for rows containing odd numbers -> color
+  fill-odd: rgb("e8f5e9"),
+  /// Table borders -> stroke
+  stroke: 0.5pt + luma(180),
+  /// Use a comma as the decimal separator -> bool
+  fr:true
+) = {}
+
+/// Japanese multiplication (line multiplication method).
+/// Each digit is represented by a bundle of parallel lines.
+/// The intersections indicate the number of units, tens and hundreds. -> content
+#let lines-multiplication(
+  /// First factor -> int | float | decimal | str
+  a, 
+  /// Second factor -> int | float | decimal | str
+  b,
+  /// Color of the lines representing a -> color
+  color-a: rgb("2563eb"),
+  /// Color of the lines representing b -> color
+  color-b: rgb("dc2626"),
+  /// Color of dashed lines representing zeros -> color
+  color-zero: gray,
+  /// Drawing scale factor -> int | float
+  draw-scale: .8,
+  /// Use a comma or a period as the decimal separator -> bool
+  fr:true,
+  /// Colors of intersection points representing 1, from units to higher place values -> array | color
+  points-color: (green, purple, orange, olive, black, red, blue,),
+  /// Color of the blocks surrounding intersection points -> color | none
+  color-blocs: none,
+  /// Block scale factor -> float | int
+  blocs-scale:0.7,
+  /// Thickness of the unit lines -> length
+  lines-thickness: 0.6pt,
+  /// Minimum line thickness (for decimal digits) -> length
+  min-thickness: 0.4pt,
+  /// Display intersection points (e.g. in "Baguettes" mode) -> bool
+  points: false,
+  /// Spacing factor for digits -> float
+  digits-spread-factor: 1,
+  /// Spacing factor between the lines representing a digit -> float
+  lines-spread-factor: 1,
+  /// Horizontal spacing factor for result values in each region -> float
+  counts-x-spread-factor:1,
+  /// Vertical spacing factor for result values in each region -> float
+  counts-y-spread-factor:1,
+  /// Replace every group of 5 lines with a single line of the opposite color (for digits ≥ 5) -> bool
+  improved: false,
+  /// Color of lines representing 5 in the first factor -> color | none
+  color-5a:none,
+  /// Color of lines representing 5 in the second factor -> color | none
+  color-5b:none,
+  /// Color of intersection points representing 5 -> color
+  color-5: black,
+  /// Color of intersection points representing 25 (two condensed lines crossing) -> color
+  color-25: white,
+  /// Place-value blocks: true, false, "rect" or "circ" -> bool | str
+  blocs: false,
+  /// Display sums, carries and digits below the drawing -> bool
+  counts: true,
+  /// Display the result after applying carries -> bool
+  result: true,
+  /// Display only the drawing -> bool
+  only-drawing: false,
+  /// Display only the calculation explanation -> bool
+  only-calculation: false,
+  /// Display the resulting equality -> bool
+  equal: true,
+  /// Display carries -> bool
+  carries:true,
+  /// Display the sum -> bool
+  sum:true,
+  /// Print mode: use uniform line thickness and double the thickness of lines representing 5 -> bool
+  print: false,
+) = {}
+
+/// Visualizes the multiplication of decimal numbers using a rectangle with dimensions
+/// a × b. The "1 × 1" unit square is colored, thin lines mark tenths (if the
+/// corresponding factor is decimal), thick lines mark whole units, and dimension labels are shown. -> content
+#let area-multiplication(
+  /// First factor -> int | float | str
+  a,
+  /// Second factor -> int | float | str
+  b,
+  /// Side length of one unit -> length
+  unit: 2cm,
+  /// Color of the tenths lines -> color
+  tenths-color: orange,
+  /// Color of the units lines -> color
+  ones-color: rgb("006400"),
+  /// Fill color of the "1 × 1" square (auto: a lighter version of ones-color) -> color | auto
+  unit-color: auto,
+  /// Tenths lines parallel to a: auto (drawn if a is decimal) | true | false -> bool | auto
+  tenths-a: auto,
+  /// Tenths lines parallel to b: auto (drawn if b is decimal) | true | false -> bool | auto
+  tenths-b: auto,
+  /// Use a comma or a period as the decimal separator -> bool
+  fr: true,
+  /// Thickness of the tenths lines -> length
+  tenths-thickness: 0.5pt,
+  /// Thickness of the units lines -> length
+  units-thickness: 1.2pt,
+  show-result:true,
 ) = {}

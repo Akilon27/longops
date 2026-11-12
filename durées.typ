@@ -102,7 +102,7 @@
   border-color: blue.mix(gray),
   // Couleur des valeurs dans la correction. -> color
   solution-color: red,
-  // Type de masque : "rect" ou "line". -> str
+  // type de masque des chiffres cachés : "rect" pour un rectangle arrondi, "" pour ..., une fonction ou autre  -> str | content | function
   type-mask: "rect",
   // Indices des cellules à masquer. -> array
   list: (),
@@ -205,33 +205,13 @@
 
   // Masque utilisé pour le résultat et les additions à trous.
   let mask(x) = if type-mask == "rect" {
-    rect(
-      width: 90%,
-      height: 1em,
-      radius: 0.35em,
-      stroke: border-color + 0.75pt,
-      text(
-        fill: if solution { solution-color } else { white },
-        x,
-      ),
-    )
+    rect(width: 90%, height: 1em, radius: .35em, stroke: border-color + .75pt, text(if solution { solution-color } else { white }, x))
+  } else if type(type-mask) == function {
+    type-mask(x)
+  } else if type(type-mask) == content {
+    type-mask
   } else {
-    box(
-      inset: 2pt,
-      underline(
-        stroke: (
-          paint: black,
-          dash: "dotted",
-          thickness: 0.75pt,
-        ),
-        extent: 0.45pt,
-        offset: 1.65pt,
-        text(
-          fill: if solution { solution-color } else { white },
-          x,
-        ),
-      ),
-    )
+    box(inset: 2pt, underline(stroke: (paint: black, dash: "dotted", thickness: .75pt), extent: .45pt, offset: 1.65pt, text(if solution { solution-color } else { white }, x)))
   }
 
   // Secondes.
@@ -585,7 +565,7 @@
   border-color: blue.mix(gray),
   // Couleur des valeurs dans la correction. -> color
   solution-color: red,
-  // Type de masque : "rect" ou "line". -> str
+  // type de masque des chiffres cachés : "rect" pour un rectangle arrondi, "" pour ..., une fonction ou autre  -> str | content | function
   type-mask: "rect",
   // Indices des cellules à masquer. -> array
   list: (),
@@ -807,43 +787,14 @@
   // ----------------------------------------------------------
   // Masques
   // ----------------------------------------------------------
-
   let mask(x) = if type-mask == "rect" {
-    rect(
-      width: 90%,
-      height: 1em,
-      radius: 0.35em,
-      stroke: border-color + 0.75pt,
-      text(
-        fill: if solution {
-          solution-color
-        } else {
-          white
-        },
-        x,
-      ),
-    )
+    rect(width: 90%, height: 1em, radius: .35em, stroke: border-color + .75pt, text(if solution { solution-color } else { white }, x))
+  } else if type(type-mask) == function {
+    type-mask(x)
+  } else if type(type-mask) == content {
+    type-mask
   } else {
-    box(
-      inset: 2pt,
-      underline(
-        stroke: (
-          paint: black,
-          dash: "dotted",
-          thickness: 0.75pt,
-        ),
-        extent: 0.45pt,
-        offset: 1.65pt,
-        text(
-          fill: if solution {
-            solution-color
-          } else {
-            white
-          },
-          x,
-        ),
-      ),
-    )
+    box(inset: 2pt, underline(stroke: (paint: black, dash: "dotted", thickness: .75pt), extent: .45pt, offset: 1.65pt, text(if solution { solution-color } else { white }, x)))
   }
 
   // ----------------------------------------------------------

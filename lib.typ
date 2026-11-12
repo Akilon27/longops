@@ -1,6 +1,7 @@
 #import "/Operations.typ": *
 #import "/Priorités.typ": detail, etapes-calcul
 #import "/durées.typ": *
+#import "/multis.typ": *
 
 #let help-fr(..args) = {
   import "@preview/tidy:0.4.3"

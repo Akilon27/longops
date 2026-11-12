@@ -79,6 +79,8 @@
   space:1fr,
   /// taille du des chiffres : 1em  -> length | relative length
   text-size:1em,
+  /// Présentation à l'italienne avec les signes à droite -> boolean
+  italian-style:false,
   /// termes à additionner -> array | arguments
   ..args
 ) = {}
@@ -119,6 +121,8 @@
   text-size:1em,
   /// Espacement si plusieurs sur la même ligne -> length | relative length | fraction
   space:1fr,
+  /// Présentation à l'italienne avec les signes à droite -> boolean
+  italian-style:false,
   /// termes de la soustraction -> array | arguments
   ..args
 ) = {}
@@ -157,6 +161,10 @@
   border-color: blue.mix(gray),
   /// Couleur du texte de la solution -> color
   solution-color: red,
+  /// Présentation à l'italienne avec les signes à droite -> boolean
+  italian-style:false,
+  /// Montrer les lignes correspondant à un produit par 0 -> boolean
+  zero-lines:false,
   /// Espacement si plusieurs sur la même ligne -> length | relative length | fraction
   space: 1fr,
 ) = {}
@@ -463,4 +471,176 @@
   verticals: false,
   /// liste des durées -> array | arguments
   ..args
+) = {}
+
+/// Affiche la multiplication par jalousie (grille avec diagonales).
+/// Cette fonction génère une grille où chaque case est séparée par une diagonale (dizaines en haut à gauche, unités en bas à droite). Les sommes sont effectuées le long des diagonales. -> content
+#let grid-multiplication(
+  /// Premier facteur (inscrit en haut) -> int | float | decimal | str
+  a, 
+  /// Second facteur (inscrit à droite) -> int | float | decimal | str
+  b,
+  /// Taille des cases de la grille. -> length
+  cell-size: 1.1cm,
+  /// Couleur de la grille -> color
+  grid-color: rgb("1f2937"),
+  /// Couleur des traits indiquant la position de la virgule -> color
+  comma-lines-color: rgb("ef4444"),
+  /// Couleur des diagonales -> color
+  diag-color: rgb("ef4444"),
+  /// Couleur du résultat -> color
+  result-color: rgb("059669"),
+  /// Couleur de la partie décimal du résultat -> none | color
+  decimal-part-color: none,
+  /// Couleur des facteurs -> color
+  numbers-color: black,
+  /// Couleur des produits -> color
+  prod-color: luma(80),
+    /// Couleur des dizaines des produits -> none | color
+  tens-color: none,
+  /// Couleur des unités des produits -> none | color
+  units-color: none,
+  /// Couleur d'affichage de la solution -> color
+  solution-color: rgb("2563eb"),
+  /// Base de numération (défaut: 10) -> int
+  base: 10,
+  /// Montrer la base des nombres -> bool
+  show-base:false,
+  /// Masquage : false (tout afficher), true ou "result" (masquer le résultat), 
+  /// "grid" ou "grid-only" ou "all" (grille vide + facteurs uniquement), 
+  /// "calculations" (calculs masqués mais résultat affiché) -> bool | str
+  hide-result: false,
+  /// Style du masque quand une valeur est cachée ("blank", "box", "question", "dots", content ou fonction) -> str | content | function
+  type-mask: "blank",
+  /// Liste d'éléments cibles ou coordonnées (col, row) spécifiques à masquer -> array | none
+  list: none,
+  /// Active le mode correction : affiche les valeurs masquées dans solution-color -> bool
+  solution: false,
+  /// Virgule comme séparateur décimal ou pas -> bool
+  fr: true
+) = {}
+
+/// Affiche la multiplication éthiopienne sous forme de tableau. 
+/// Cette méthode repose sur la décomposition binaire du premier facteur, donc sur des divisions successives par 2 (colonne de gauche) et des multiplications par 2 (colonne de droite). Les lignes où le nombre de gauche est pair (0 dans l'écriture binaire) sont biffées, et on additionne les nombres restants à droite. -> content
+#let binary-multiplication(
+  /// Premier facteur -> int | float | decimal | str
+  a, 
+  /// Second facteur -> int | float | decimal | str
+  b,
+  /// explique la décomposition en produits partiels -> bool
+  numbers:false,
+  /// Affiche ÷ 2, × 2 pour expliquer les calculs -> bool
+  rule:true,
+  /// Affiche une dernière ligne avec les sommes -> bool
+  sums:false,
+  /// Symbole de sommation -> content
+  sum-symbol:$sum$,
+  /// Barre les lignes des nombres pairs -> bool
+  biffer-pairs: true,
+  /// Affiche une égalité sous le tableau -> bool
+  show-equality: true,
+  /// Couleur des lignes avec nombres pairs -> color
+  fill-even: rgb("ffebee"),
+  /// Couleur des lignes avec nombres impairs -> color
+  fill-odd: rgb("e8f5e9"),
+  /// Traits du tableau -> stroke
+  stroke: 0.5pt + luma(180),
+  /// Virgule comme séparateur décimal ou pas -> bool
+  fr:true
+) = {}
+
+/// Multiplication japonaise (méthode des traits).
+/// Représente chaque chiffre par un faisceau de droites parallèles. Les intersections indiquent le nombre d'unités, dizaines et centaines. -> content
+#let lines-multiplication(
+  /// premier facteur -> int | float | decimal | str
+  a, 
+  /// second facteur -> int | float | decimal | str
+  b,
+  /// couleur des traits issus de a -> color
+  color-a: rgb("2563eb"),
+  /// couleur des traits issus de b -> color
+  color-b: rgb("dc2626"),
+  /// couleur des traits « zéro » pointillés -> color
+  color-zero: gray,
+  /// facteur d'échelle du dessin -> int | float
+  draw-scale: .8,
+  /// affichage de la virgule ou du point comme séparateur décimal -> bool
+  fr:true,
+  /// couleurs des points d'intersection valant 1, de ceux des unités vers ceux des rangs élevés -> array | color
+  points-color: (green, purple, orange, olive, black, red, blue,),
+  /// couleur des blocs autour des points d'intersection -> color | none
+  color-blocs: none,
+  /// coefficient d'échelle des blocs -> float | int
+  blocs-scale:0.7,
+  /// épaisseur des traits des unités -> length
+  lines-thickness: 0.6pt,
+  /// épaisseur minimale (chiffres décimaux) -> length
+  min-thickness: 0.4pt,
+  /// points aux intersections (ex-mode « Baguettes ») -> bool
+  points: false,
+  /// facteur d'écartement des chiffres -> float
+  digits-spread-factor: 1,
+  /// facteur d'écartement des lignes pour un chiffre -> float
+  lines-spread-factor: 1,
+  /// facteur d'écartement horizontal des résultats par zone -> float
+  counts-x-spread-factor:1,
+  /// facteur d'écartement vertical des résultats par zone -> float
+  counts-y-spread-factor:1,
+  /// remplace 5 traits par un seul trait de la couleur opposée (chiffres ≥ 5) -> bool
+  improved: false,
+  /// couleur des traits valant 5 pour le 1er facteur -> color | none
+  color-5a:none,
+  /// couleur des traits valant 5 pour le 2ème facteur -> color | none
+  color-5b:none,
+  /// couleur des points d'intersection valant 5 -> color
+  color-5: black,
+  /// couleur des points d'intersection valant 25 (deux traits condensés croisés) -> color
+  color-25: white,
+  /// blocs indiquant les rangs, true/false or "rect"/"circ" -> bool | str
+  blocs: false,
+  /// affiche sous le dessin les sommes, retenues et chiffres -> bool
+  counts: true,
+  /// affichage du résultat après prise en compte des retenues -> bool
+  result: true,
+  /// ne trace que le dessin -> bool
+  only-drawing: false,
+  /// n'affiche que l'explication du calcul -> bool
+  only-calculation: false,
+  /// affichage de l'égalité obtenue -> bool
+  equal: true,
+  /// affichage des retenues -> bool
+  carries:true,
+  /// affichage de la somme -> bool
+  sum:true,
+  /// mode impression pour avoir les traits de même épaisseur et les traits valant 5 d'épaisseur doublée -> bool
+  print: false,
+) = {}
+
+/// Visualisation d'une multiplication de décimaux : rectangle de dimensions
+/// a × b, case « 1 × 1 » colorée, traits fins tous les dixièmes (si le facteur
+/// correspondant est décimal), traits épais toutes les unités, cotations. -> content
+#let area-multiplication(
+  /// premier facteur -> int | float | str
+  a,
+  /// second facteur -> int | float | str
+  b,
+  /// côté d'une unité -> length
+  unit: 2cm,
+  /// couleur des traits des dixièmes -> color
+  tenths-color: orange,
+  /// couleur des traits des unités -> color
+  ones-color: rgb("006400"),
+  /// remplissage de la case « 1×1 » (auto : version claire de ones-color) -> color | auto
+  unit-color: auto,
+  /// traits des dixièmes suivant a : auto (tracés si a est décimal) | true | false -> bool | auto
+  tenths-a: auto,
+  /// traits des dixièmes suivant b : auto (tracés si b est décimal) | true | false -> bool | auto
+  tenths-b: auto,
+  /// affichage de la virgule ou du point comme séparateur décimal -> bool
+  fr: true,
+  /// épaisseur des traits des dixièmes -> length
+  tenths-thickness: 0.5pt,
+  /// épaisseur des traits des unités -> length
+  units-thickness: 1.2pt,
+  show-result:true,
 ) = {}

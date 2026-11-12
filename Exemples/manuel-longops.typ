@@ -42,14 +42,15 @@ J'ai parfois utilisé des IA (principalement Gemini pour la partie "Priorités" 
 
 #import "Ops-fr.typ"
 #import "/Operations.typ"
+#import "/multis.typ"
 
 #show heading.where(level:2): it => {pagebreak(); it}
 == Fonctions pour les calculs posés "à la main" ...
 #let docs = tidy.parse-module(
-  read("Ops-fr.typ") + read("/Operations.typ"),
+  read("Ops-fr.typ") + read("/Operations.typ") + read("/multis.typ"),
   // name:"OpsM",
-  scope: (Operations: Operations), 
-  preamble: "#import Operations: *\n",
+  scope: (Operations: Operations, multis:multis), 
+  preamble: "#import Operations: *\n #import multis: *\n",
 )
 
 #show: tidy.render-examples.with(
@@ -82,7 +83,7 @@ layout: (code, preview) => grid(code, preview)
 //   style: dictionary(tidy.styles.default) + (show-example: show-example),
 // )
 
-#tidy.show-module(docs, style: dictionary(tidy.styles.default) + (show-example: show-example), omit-private-definitions: true,)
+#tidy.show-module(docs, style: dictionary(tidy.styles.default) + (show-example: show-example), omit-private-definitions: true, sort-functions: false)
 
 #import "/durées.typ" 
 #import "durees-fr.typ" 
