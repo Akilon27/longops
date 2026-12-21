@@ -1,6 +1,6 @@
 # longops
 
-Package to present long operations (addition, substraction multiplication, square root) and detailed calculations (automatic with etapes-calcul or manually with detail). Inspired by the LaTeX package `xlop`. Presenting addition and subtraction of durations is also possible. 
+Package to present long operations (addition, substraction multiplication, square root) and detailed calculations (automatic with etapes-calcul or manually with detail). Inspired by the LaTeX package `xlop` and `ProfCollege`. Presenting addition and subtraction of durations is also possible (thanks to ObaulG). 
 
 The new versions brings operations in other bases (2 to 36 and convertions), italian-style (for +,-,x) and the possibility to show digits being pulled-down in divisions (thanks to Y. D. X. in https://forum.typst.app/t/how-to-draw-a-vertical-line-across-grid-cells/6384/2). Two functions help-en and help-fr may be used to get help about a function or a parameter (ex: `#help-fr("division")` or `#help-en("detail(add-rounded)"))`. The manuals and the help functions are made with help from tidy.
 
@@ -19,7 +19,7 @@ Since 0.2.1, functions for the other multiplications have been added :
 Install longops by cloning it or importing like this:
 
 ```typ
-#import "@preview/longops:0.2.2": addition
+#import "@preview/longops:0.2.3": addition
 
 // Cas simple
 #addition(15.97, 24.585)
@@ -38,7 +38,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": soustraction
+#import "@preview/longops:0.2.3": soustraction
 
 // Soustraction standard à 2 décimaux
 #soustraction(15.67, 8.29)
@@ -56,7 +56,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": multiplication
+#import "@preview/longops:0.2.3": multiplication
 
 // Multiplication classique à 2 chiffres au multiplicateur
 #multiplication(123, 45)
@@ -75,7 +75,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": division
+#import "@preview/longops:0.2.3": division
 
 // Un chiffre en plus que dans a et avec des flèches pour montrer les chiffres qui descendent
 #division(62821.64,11,extradigits:1,arrows: true,)
@@ -92,7 +92,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": racine
+#import "@preview/longops:0.2.3": racine
 
 #racine(24368,groups: true)
 #racine(24368,fr:false,extradigits: 1)
@@ -103,7 +103,7 @@ Install longops by cloning it or importing like this:
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": egalite-euclidienne, egalite-decimale, add-en-ligne, sous-en-ligne
+#import "@preview/longops:0.2.3": egalite-euclidienne, egalite-decimale, add-en-ligne, sous-en-ligne
 
 $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)$\
 #egalite-euclidienne(37,9) et #egalite-decimale(37,8)
@@ -114,7 +114,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": *
+#import "@preview/longops:0.2.3": *
 
 // Addition en binaire
 #addition(base: 2, "111,1", "110",show-base: true)
@@ -133,7 +133,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": etapes-calcul
+#import "@preview/longops:0.2.3": etapes-calcul
 
 // Exemple 1
 #etapes-calcul("6 + 5*(23+8/2)",vertical: true,name:"A",highlight: none)
@@ -151,7 +151,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": detail
+#import "@preview/longops:0.2.3": detail
 
 #detail("A=15/21=(5*r3)/(7*r3)=5/7", add-rounded: true, vertical: true, c: "circle")
 #detail(
@@ -169,7 +169,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": addition-durees
+#import "@preview/longops:0.2.3": addition-durees
 
 #test(
   [Avec convertion\ automatique],
@@ -194,7 +194,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": soustraction-durees
+#import "@preview/longops:0.2.3": soustraction-durees
 
 #test(
   [Avec convertion auto\ et sans unités],
@@ -215,7 +215,7 @@ $#add-en-ligne(1.2,7,248,45.385)$ et $#sous-en-ligne(248,1.2,7,45.385,digits: 3)
 </div>
 
 ```typ
-#import "@preview/longops:0.2.2": grid-multiplication, binary-multiplication, lines-multiplication, area-multiplication
+#import "@preview/longops:0.2.3": grid-multiplication, binary-multiplication, lines-multiplication, area-multiplication
 
 #grid(columns: 2, column-gutter: 1em, align: center+horizon, row-gutter: .5em,
 grid-multiplication(1.0548,37, ),
@@ -237,6 +237,9 @@ Any contributions are welcome! Just fork the repository and make a pull request.
 Thanks to ObaulG for the idea and most of the work on the durations functions.
 
 ## Changelog
+
+**0.2.3**
+- small changes to the 4 basic operations (and racine): they are all grids (and not a mix with tables) and there is a `grid-args` optional dictionary for more control of the result.
 
 **0.2.2**
 - italian-style (boolean: false by default) to get the operator on the right-hand side of the numbers, rather than on the left in addition, soustraction and multiplication.

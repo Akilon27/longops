@@ -357,6 +357,8 @@
   text-size: 1em,
   // Présentation à l'italienne avec les signes à droite -> boolean
   italian-style:false,
+  // arguments transmis à la fonction `grid` de typst -> dictionary
+  grid-args:(:),
   // Nombres (acceptent nombres ou chaînes de caractères ex: "1A.F") -> array | arguments
   ..args
 ) = {
@@ -464,7 +466,7 @@
     }
     for i in range(nb-cols-chiffres) {
       if i == pos-virgule and max-decimales > 0 {
-        retenue-row.push(table.cell(inset: (x: -1pt))[])
+        retenue-row.push(grid.cell(inset: (x: -1pt))[])
       }
       let r-val = if i < carries-above.len() { carries-above.at(i) } else { 0 }
       if r-val > 0 {
@@ -500,7 +502,7 @@
     }
 
     if max-decimales > 0 {
-      ligne.push(table.cell(inset: (x: -1pt))[#decimal-sep])
+      ligne.push(grid.cell(inset: (x: -1pt))[#decimal-sep])
       for (c-idx, digit) in decimale.clusters().enumerate() {
         let is-padded = (c-idx >= orig-dec.len())
         if is-padded {
@@ -525,7 +527,7 @@
     ligne-resultat.push(digit)
   }
   if max-decimales > 0 {
-    ligne-resultat.push(table.cell(inset: (x: -1pt))[#decimal-sep])
+    ligne-resultat.push(grid.cell(inset: (x: -1pt))[#decimal-sep])
     if decimale-resultat.len() > 0 {
       for digit in decimale-resultat.clusters() {
         ligne-resultat.push(digit)
@@ -561,17 +563,17 @@
     termes = carry-line + termes
   }
 
-  if show-base {termes.insert(0,table.cell(x: colonnes,rowspan: lignes.len()+1)[#place(bottom,dy:-.4em,$""^#base$)])} //super[#base]+
+  if show-base {termes.insert(0,grid.cell(x: colonnes,rowspan: lignes.len()+1)[#place(bottom,dy:-.4em,$""^#base$)])} //super[#base]+
 
   // Rendu sous forme de tableau Typst
-  box(table(
+  box(grid(
     columns: (colonnes + if show-base {1} else {0}) * (size,),
     stroke: none,
     inset: (x: 2pt, y: 3pt),
     align: center + horizon,
-    // ,
+    ..grid-args,
     ..termes, 
-    table.hline(stroke: 1pt, y: ymax)
+    grid.hline(stroke: 1pt, y: ymax)
   )) + h(space)
 }
 
@@ -693,6 +695,8 @@
   space: 1fr,
   // Présentation à l'italienne avec les signes à droite -> boolean
   italian-style:false,
+  // arguments transmis à la fonction `grid` de typst -> dictionary
+  grid-args:(:),
   // Nombres -> array | arguments
   ..args
 ) = {
@@ -840,7 +844,7 @@
     let top-row = if italian-style {()} else {([],)}
     for i in range(nb-cols-chiffres) {
       if i == pos-virgule and max-decimales > 0 {
-        top-row.push(table.cell(inset: (x: -3pt))[])
+        top-row.push(grid.cell(inset: (x: -3pt))[])
       }
       let b-val = top-borrows.at(i)
       if b-val > 0 {
@@ -872,7 +876,7 @@
     }
 
     if max-decimales > 0 {
-      ligne.push(table.cell(inset: (x: -3pt), if fr [,] else [.]))
+      ligne.push(grid.cell(inset: (x: -3pt), if fr [,] else [.]))
       for (c-idx, digit) in decimale.clusters().enumerate() {
         let is-padded = (c-idx >= orig-dec.len())
         if is-padded {
@@ -892,7 +896,7 @@
     if canceled {
       let line-mod = ([],)
       for i in range(nb-cols-chiffres) {
-        if i == pos-virgule and max-decimales > 0 { line-mod.push(table.cell(inset: (x: -3pt))[]) }
+        if i == pos-virgule and max-decimales > 0 { line-mod.push(grid.cell(inset: (x: -3pt))[]) }
         if M-mod.at(i) != M-orig.at(i) {
           line-mod.push(text(size: 0.8em, fill: blue)[#fmt-mod(M-mod.at(i))])
         } else {
@@ -913,7 +917,7 @@
         }
       }
       if max-decimales > 0 {
-        line-orig.push(table.cell(inset: (x: -3pt), if fr [,] else [.]))
+        line-orig.push(grid.cell(inset: (x: -3pt), if fr [,] else [.]))
         for (i, digit) in list-decimales.at(0).clusters().enumerate() {
           let idx = max-entieres + i
           if M-mod.at(idx) != M-orig.at(idx) {
@@ -937,7 +941,7 @@
         }
       }
       if max-decimales > 0 {
-        line-min.push(table.cell(inset: (x: -3pt), if fr [,] else [.]))
+        line-min.push(grid.cell(inset: (x: -3pt), if fr [,] else [.]))
         for (i, digit) in list-decimales.at(0).clusters().enumerate() {
           let idx = max-entieres + i
           if show-borrow and M-mod.at(idx) != M-orig.at(idx) {
@@ -962,7 +966,7 @@
     let bot-row = if italian-style {($=$,)} else {([],)}
     for i in range(nb-cols-chiffres) {
       if i == pos-virgule and max-decimales > 0 {
-        bot-row.push(table.cell(inset: (x: -3pt))[])
+        bot-row.push(grid.cell(inset: (x: -3pt))[])
       }
       let c-val = if i + 1 < nb-cols-chiffres { bottom-carries.at(i + 1) } else { 0 }
       if c-val > 0 {
@@ -990,7 +994,7 @@
     }
   }
   if max-decimales > 0 {
-    ligne-resultat.push(table.cell(inset: (x: -3pt), if fr [,] else [.]))
+    ligne-resultat.push(grid.cell(inset: (x: -3pt), if fr [,] else [.]))
     for digit in decimale-resultat.clusters() {
       ligne-resultat.push(digit)
     }
@@ -1033,17 +1037,18 @@
   if has-bottom-carry { table-rows.push(5pt) }
   table-rows.push(auto)
 
-  if show-base {termes.insert(0,table.cell(x: colonnes,rowspan: table-rows.len())[#place(bottom,dy:-.4em,$""^#base$)])} //super[#base]+
+  if show-base {termes.insert(0,grid.cell(x: colonnes,rowspan: table-rows.len())[#place(bottom,dy:-.4em,$""^#base$)])} //super[#base]+
 
   // Rendu du tableau final
-  box(table(
+  box(grid(
     columns: (colonnes + if show-base {1} else {0}) * (size,),
     stroke: none,
     rows: table-rows,
     inset: (x: 3pt, y: 4pt),
     align: center + horizon,
+    ..grid-args,
     ..termes,
-    table.hline(stroke: 1pt, y: ymax)
+    grid.hline(stroke: 1pt, y: ymax)
   )) + h(space)
 }
 
@@ -1159,6 +1164,8 @@
   fr: true,
   // Largeur des colonnes -> length
   size: 1em,
+  // arguments transmis à la fonction `grid` de typst -> dictionary
+  grid-args:(:),
   // Masquer les lignes intermédiaires et le résultat final pour les exercices -> boolean
   hide-result: false,
   // list des indices de cases à masquer (pour multiplication à trous) -> array
@@ -1474,6 +1481,7 @@
       inset: (y: 3pt),
       align: center + horizon,
       stroke: (x, y) => if y == stroke-y { (bottom: black + .5pt) },
+      ..grid-args,
       ..grid-cells
     )+if show-base { place(bottom+right,dx:.55em,dy:-.55em,box(width:.5em,align(left,$""^#base$))) },
     inset: (right: 1em)
@@ -1570,7 +1578,7 @@
   cycle-color: luma(50%),
   // Mode fr:true, le séparateur décimal est "," sinon "." -> boolean
   fr: true,
-  // Taille des colonnes du tableau -> length
+  // Taille des colonnes de la grille -> length
   size: .7em,
   // dx for the ) in mode fr:false
   dx: 1.35em,
@@ -1594,7 +1602,9 @@
   // dividende et la ligne où il est effectivement utilisé -> boolean
   arrows: false,
   // coefficient pour la taille des flèches, à ajuster entre 80% et 90% en fonction de la taille du texte, plus elle est grande, plus il doit diminuer -> ratio
-  arrows-coef: 89%
+  arrows-coef: 89%,
+  // arguments transmis à la fonction `grid` de typst -> dictionary
+  grid-args:(:),
 ) = {
   let decimal-separator = if fr { "," } else { "." }
   let size = if hide-result or list != () and size < .85em { .85em } else { size }
@@ -1790,7 +1800,7 @@
     }
 
     if i == int-digits-count - 1 and total-cols > int-digits-count {
-      affichea.push([#box(char-disp)#decimal-separator])
+      affichea.push([#box(char-disp)#if not hide-result or solution {decimal-separator}])
     } else {
       affichea.push(char-disp)
     }
@@ -1829,25 +1839,26 @@
         } else if c >= start-col and c <= st.col-idx {
           let digit = sub-str.at(c - start-col)
           let is-masked = hide-result or (cell-counter in list)
+          let minus-disp = if is-masked { mask(text(.7em,$ - $)) } else { [--] }
           let disp = if is-masked { mask(digit) } else { digit }
 
           if c == start-col and start-col == 0 {
             left-step-cells.push(
-              grid.cell(stroke: (bottom: 0.75pt), inset: (bottom: .1em, top: -.1em))[#place(dx: -0.5em, [--]) #disp]
+              grid.cell(stroke: (bottom: 0.75pt + if is-masked and not solution {white}), inset: (bottom: .1em, top: -.1em))[#place(dx: -0.5em + if is-masked {-.275em}, minus-disp) #disp]
             )
           } else {
             left-step-cells.push(
-              grid.cell(stroke: (bottom: 0.75pt), inset: (bottom: .1em, top: -.1em))[#disp]
+              grid.cell(stroke: (bottom: 0.75pt+ if is-masked and not solution {white}), inset: (bottom: .1em, top: -.1em))[#disp]
             )
           }
           cell-counter += 1
         } else if c == start-col - 1 and start-col > 0 {
           let is-masked = hide-result or (cell-counter in list)
-          let minus-disp = if is-masked { mask([--]) } else { [--] }
-          left-step-cells.push(grid.cell(stroke: none, inset: (top: -.1em))[#minus-disp])
+          let minus-disp = if is-masked { mask(text(.7em,$ - $)) } else { [--] }
+          left-step-cells.push(grid.cell(stroke: none, inset: (bottom: .1em, top: -.1em))[#minus-disp])
           cell-counter += 1
         } else {
-          left-step-cells.push(grid.cell(stroke: none, inset: (top: -.1em))[])
+          left-step-cells.push(grid.cell(stroke: none, inset: (bottom: .1em, top: -.1em))[])
         }
       }
       step-row += 1
@@ -1906,7 +1917,7 @@
   for d in q-int-digits { afficheq.push(d) }
   if q-dec-digits.len() > 0 {
     let last-int = afficheq.pop()
-    afficheq.push(last-int + decimal-separator)
+    afficheq.push(last-int + if not hide-result or solution {decimal-separator})
 
     for (idx, d) in q-dec-digits.enumerate() {
       if cycle-range != none and idx >= cycle-range.at(0) and idx <= cycle-range.at(1) {
@@ -1919,7 +1930,7 @@
         } else if entoure {
           afficheq.push(text(d, cycle-color))
         } else if cycle-couleur == false {
-          if fr { afficheq.push(grid.cell(stroke: (bottom: .5pt + cycle-color), inset: (bottom: 1pt), d)) }
+          if fr { afficheq.push(grid.cell(stroke: (bottom: .5pt + cycle-color), inset: (bottom: 1pt, top:1pt), d)) }
           else { afficheq.push(grid.cell(stroke: (top: .5pt + cycle-color), inset: (top: .5pt), d)) }
         } else {
           afficheq.push(text(d, cycle-couleur))
@@ -1934,7 +1945,7 @@
   for item in afficheq {
     let is-masked = hide-result or (cell-counter in list)
     if is-masked and item != [] and item != none {
-      if decimal-separator not in item { new-afficheq.push(mask(item)) }
+      if (type(item) == str and decimal-separator not in item) or type(item) != str { new-afficheq.push(mask(item)) }
       else { new-afficheq.push(box(mask(item.at(0))) + decimal-separator) }
     } else {
       new-afficheq.push(item)
@@ -1947,6 +1958,7 @@
     box(grid(
       columns: 2,
       align: (right + top, left + top),
+      ..grid-args,
       grid.vline(x: 1, stroke: 0.6pt),
       grid.hline(start: 1, y: 1, stroke: 0.6pt),
 
@@ -1974,6 +1986,7 @@
     box(grid(
       columns: 2,
       align: (right + top, left + top),
+      ..grid-args,
       grid.hline(start: 1, y: 1, stroke: 0.5pt),
 
       [],
@@ -2060,6 +2073,8 @@
   solution-color: red,
   // espacement à droite -> length
   space: 1fr,
+  // arguments transmis à la fonction `grid` de typst -> dictionary
+  grid-args:(:),
   ..args
 ) = {
   let decimal-separator = if fr {","} else {"."}
@@ -2401,6 +2416,7 @@
   box(grid(
     columns: 2,
     align: (right + top, left + top),
+    ..grid-args,
     grid.vline(x: 1, stroke: 0.6pt),
     grid.hline(start: 1, y: 1, stroke: 0.6pt),
 
